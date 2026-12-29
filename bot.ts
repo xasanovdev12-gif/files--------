@@ -9,7 +9,6 @@ import { join } from "node:path";
 
 const run = promisify(execFile);
 
-// Telegram Bot API: botlar ko'pi bilan 50 MB fayl yubora oladi
 const MAX_MB = 50;
 
 const ALLOWED_HOSTS = [
@@ -48,7 +47,6 @@ async function download(url: string) {
       [
         "--no-playlist",
         "--max-filesize", `${MAX_MB}M`,
-        // 720p gacha, mp4 ko'rinishida (Telegram'da to'g'ridan-to'g'ri ijro etiladi)
         "-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/b[height<=720]",
         "--merge-output-format", "mp4",
         "-o", join(dir, "video.%(ext)s"),
